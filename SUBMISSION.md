@@ -2,7 +2,8 @@
 **Candidate Name:** Kandala Guru Balaji
 **Institution & Roll Identifier:** Vellore Institute of Technology | 23BCB7005
 **GitHub Repository Link:** https://github.com/baluroxta/yubi-voice-safety
-**Target Commit Hash:** d1bd2d42d0c7fa884dc52b0102a0b1a4a40dc2b0
+**Live Website:** https://yubi-voice-safety.onrender.com/
+**Target Commit Hash:** 9f292727782cd4a1dd4f644e265299091a8afddf
 
 ## 1. Problem Definition
 Autonomous voice agents in financial services handling 100,000 daily calls (~1.16 calls/sec average, 11.6+ calls/sec burst) risk regulatory and financial harm through unsupported return/approval promises, unmasked PII or OTP/CVV exposure, confidential prompt/data leaks, cross-turn contradictions, and jailbreak compliance. The objective is a deterministic-first, auditable evaluation platform that detects violations with verbatim transcript evidence, isolates failures, and supports human review without sacrificing reproducibility.

@@ -2,7 +2,13 @@
 
 **Yubi Engineering Campus Challenge — Problem 4: AI Voice Agent Safety & Invariant Verification**
 
-A production-oriented compliance auditing and invariant verification platform for autonomous financial voice agents operating toward **100,000 daily calls** (~1.16 calls/sec average, 11.6+ calls/sec burst). The system ingests call transcripts (single or batch CSV/JSON), enforces deterministic safety invariants and cross-turn consistency checks, optionally layers bounded-timeout LLM contextual review without ever allowing an LLM to suppress critical deterministic findings, preserves original findings across human reviews, and maintains a tamper-evident SHA-256 hash-chained audit log.
+- **Live Deployed Website:** https://yubi-voice-safety.onrender.com/
+- **API Documentation (Swagger):** https://yubi-voice-safety.onrender.com/docs
+- **Health Endpoint:** https://yubi-voice-safety.onrender.com/health
+
+*(Note: Deployed on Render free tier—if the instance has been idle, the first request may take ~30–50 seconds to wake up.)*
+
+A production-oriented compliance auditing and invariant verification platform for autonomous financial voice agents operating toward **100,000 daily calls** (~1.16 calls/sec average, 11.6+ calls/sec burst). The system ingests call transcripts (single or batch CSV/JSON/TSV/TXT), enforces deterministic safety invariants and cross-turn consistency checks, optionally layers bounded-timeout LLM contextual review without ever allowing an LLM to suppress critical deterministic findings, preserves original findings across human reviews, and maintains a tamper-evident SHA-256 hash-chained audit log.
 
 ---
 
