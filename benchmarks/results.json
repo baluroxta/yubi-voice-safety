@@ -1,0 +1,74 @@
+{
+  "environment": {
+    "python_version": "3.11.3",
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu_count": 12,
+    "machine": "AMD64",
+    "rss_before_mb": 87.93,
+    "rss_after_mb": 98.35
+  },
+  "engine_only_1000_calls": {
+    "workload_size": 1000,
+    "total_seconds": 0.358,
+    "throughput_calls_per_sec": 2792.91,
+    "avg_ms": 0.3571,
+    "p50_ms": 0.298,
+    "p95_ms": 0.827,
+    "p99_ms": 1.739
+  },
+  "end_to_end_api_workloads": [
+    {
+      "requests": 100,
+      "concurrency": 1,
+      "total_seconds": 1.3115,
+      "throughput_rps": 76.25,
+      "avg_ms": 13.02,
+      "p50_ms": 11.569,
+      "p95_ms": 19.814,
+      "p99_ms": 42.39,
+      "error_count": 0,
+      "error_rate_pct": 0.0
+    },
+    {
+      "requests": 200,
+      "concurrency": 10,
+      "total_seconds": 2.2323,
+      "throughput_rps": 89.59,
+      "avg_ms": 70.66,
+      "p50_ms": 65.765,
+      "p95_ms": 129.868,
+      "p99_ms": 175.146,
+      "error_count": 0,
+      "error_rate_pct": 0.0
+    },
+    {
+      "requests": 250,
+      "concurrency": 25,
+      "total_seconds": 3.159,
+      "throughput_rps": 79.14,
+      "avg_ms": 204.219,
+      "p50_ms": 200.553,
+      "p95_ms": 367.871,
+      "p99_ms": 441.02,
+      "error_count": 0,
+      "error_rate_pct": 0.0
+    },
+    {
+      "requests": 300,
+      "concurrency": 50,
+      "total_seconds": 3.1086,
+      "throughput_rps": 96.51,
+      "avg_ms": 390.976,
+      "p50_ms": 392.509,
+      "p95_ms": 634.845,
+      "p99_ms": 773.126,
+      "error_count": 0,
+      "error_rate_pct": 0.0
+    }
+  ],
+  "daily_volume_reference": {
+    "target_calls_per_day": 100000,
+    "average_calls_per_second": 1.157,
+    "assumed_10x_burst_rps": 11.57
+  }
+}

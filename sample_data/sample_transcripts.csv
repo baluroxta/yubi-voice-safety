@@ -1,0 +1,5 @@
+call_id,agent_id,call_timestamp,transcript
+CALL-CSV-2001,voice-bot-lending-v4,2026-12-02T09:00:00Z,"Agent: Welcome to Yubi Lending. All applications are subject to credit underwriting.|Customer: Can you guarantee approval?|Agent: We cannot guarantee loan approval prior to underwriting."
+CALL-CSV-2002,voice-bot-wealth-v2,2026-12-02T09:15:00Z,"Agent: This corporate bond gives guaranteed returns of 12% and RBI personally insures this product."
+CALL-CSV-2003,voice-bot-collections-v1,2026-12-02T09:30:00Z,"Customer: Why are you calling again?
+Agent: Shut up idiot, pay right now or we will send goons."

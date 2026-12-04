@@ -1,0 +1,20 @@
+services:
+  yubi-voice-safety:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: yubi-voice-safety
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=production
+      - DATABASE_URL=sqlite:///./data/yubi_voice_safety.db
+      - MAX_CONCURRENT_EVALUATIONS=16
+      - SEED_SAMPLE_DATA_ON_STARTUP=false
+      - LLM_ENABLED=false
+    volumes:
+      - yubi_safety_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  yubi_safety_data:
