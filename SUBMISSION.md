@@ -11,7 +11,7 @@ Autonomous voice agents in financial services handling 100,000 daily calls (~1.1
 **Workflow (Voice Compliance Audit):**
 1. Call transcripts arrive individually (`POST /api/v1/evaluations`) or in CSV/JSON batches (`POST /api/v1/evaluations/batch/upload`).
 2. Ingestion validates schema, normalizes speaker turns (`agent` vs `customer`), and derives a canonical SHA-256 `idempotency_key`.
-3. The deterministic policy engine runs 10 configurable financial/safety rules; an optional LLM layer can add `POTENTIAL_VIOLATION` flags under strict timeout without overriding deterministic critical findings.
+3. The deterministic policy engine runs 11 configurable financial/safety rules; an optional LLM layer can add `POTENTIAL_VIOLATION` flags under strict timeout without overriding deterministic critical findings.
 4. Risk scoring classifies calls (`COMPLIANT`, `POTENTIAL_VIOLATION`, `NEEDS_HUMAN_REVIEW`, `NON_COMPLIANT`) and routes flagged calls to the Human Review Queue.
 
 **Key Trade-Off:** Prioritizing deterministic rules + bounded advisory LLM over LLM-only evaluation eliminates external API dependency, guarantees zero-credential operation, and prevents silent misclassification of critical breaches, trading off recall on subtle colloquial paraphrases when LLM is disabled.
@@ -28,7 +28,7 @@ Built with React, TypeScript, Tailwind CSS, and Recharts using a dark-slate side
 Ten automated tests in `tests/test_invariants.py` verify: (1) critical breaches never return `COMPLIANT`, (2) every finding carries a non-empty verbatim excerpt, (3) unique evaluation IDs, (4) concurrent duplicate bursts (`asyncio.gather` x12) yield exactly 1 DB record, (5) failed inputs never report success, (6) human review (`APPROVE_FINDING`, `REJECT_FALSE_POSITIVE`, `ESCALATE`) never overwrites automated `compliance_status`, `risk_score`, or `violations`, (7) tamper-evident audit chain preserves history, (8) malformed payloads return HTTP 422, (9) missing LLM keys fall back seamlessly, and (10) malformed batch items fail in isolation without corrupting sibling items.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-Measured locally (`Windows 10`, `12` CPUs, `Python 3.11.3`, `RSS 87.93 -> 98.35 MB`) via `benchmarks/benchmark_runner.py` and `pytest`:
+Measured locally (`Windows 10`, `12` CPUs, `Python 3.11.3`, `RSS 87.93 -> 98.35 MB`) via `benchmarks/benchmark_runner.py` and 24 `pytest` tests:
 - **Deterministic Engine (1,000 calls)**: `2,792.91 calls/sec`; avg `0.357 ms`, P50 `0.298 ms`, P95 `0.827 ms`, P99 `1.739 ms`.
 - **End-to-End API + SQLite WAL + Audit Chain (`0.0%` errors)**:
   - `c=1` (100 req): `76.25 RPS`, P50 `11.57 ms`, P95 `19.81 ms`, P99 `42.39 ms`.

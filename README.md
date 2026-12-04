@@ -75,7 +75,7 @@ python run.py
 ```
 *(Or `make run` on systems with `make`.)*
 
-This builds `frontend/dist` if missing, initializes SQLite (`data/yubi_voice_safety.db`) with the 10 default safety policies and a clean empty call history, and serves both the UI and API at:
+This builds `frontend/dist` if missing, initializes SQLite (`data/yubi_voice_safety.db`) with the 11 default safety policies and a clean empty call history, and serves both the UI and API at:
 - **Dashboard UI**: `http://127.0.0.1:8000`
 - **Swagger API Docs**: `http://127.0.0.1:8000/docs`
 - **Health Check**: `http://127.0.0.1:8000/health`
@@ -126,12 +126,12 @@ Copy `.env.example` to `.env` if customizing settings:
 
 ## 7. Automated Tests & Empirical Results
 
-Run the full suite (22 unit, invariant, concurrency, LLM fallback, and accuracy tests):
+Run the full suite (24 unit, invariant, concurrency, LLM fallback, and accuracy tests):
 ```bash
 python -m pytest -v -s
 ```
 
-Observed results (`22 passed in 1.65s`):
+Observed results (`24 passed in 1.93s`):
 - All **10 Non-Negotiable System Invariants** verified in `tests/test_invariants.py`.
 - Synthetic + out-of-sample labeled benchmark (`sample_data/gold_labeled_dataset.json`, `n=36`):
   - **TP=20, FP=0, TN=13, FN=3**
